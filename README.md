@@ -1,4 +1,4 @@
-# Example Mod
+# Legacy Crosshair Engine
 
 ## Setup
 
