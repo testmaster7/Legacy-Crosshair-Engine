@@ -1,6 +1,0 @@
-// The pinned 26.3 build also works directly with python3 build.py.
-plugins { id 'base' }
-tasks.register('fabricJar', Exec) {
-    commandLine(System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3', 'build.py')
-}
-assemble.dependsOn fabricJar

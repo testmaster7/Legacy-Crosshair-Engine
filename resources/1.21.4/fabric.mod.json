@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "legacy-crosshair-engine",
+  "version": "1.0.0+1.21.4",
+  "name": "Legacy Crosshair Engine",
+  "description": "Custom crosshairs, saved profiles and an arrow counter. Press K to open settings. Made by testmaster7 • https://discord.gg/1989xcpvp",
+  "authors": [
+    "testmaster7"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/legacy-crosshair-engine/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.client.ExampleModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "=1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "legacy-crosshair-engine.client.mixins.json"
+  ]
+}
