@@ -1,40 +1,17 @@
-# Legacy Crosshair Engine
+# Legacy Crosshair Engine · Fabric 26.3
 
-A customizable crosshair engine for Minecraft, designed around simplicity, precision, and personalization.
+[Download legacy-crosshair-engine-1.0.0+26.3.jar](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.0.0-mc26.3/legacy-crosshair-engine-1.0.0%2B26.3.jar) · [Discord](https://discord.gg/1989xcpvp) · [Other releases](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases)
 
-## Features
+A customizable crosshair mod for Minecraft.
 
-- Vanilla crosshair support
-- Custom crosshair colors
-- Cross and Dot presets
-- Custom crosshair drawing editor
-- Real-time crosshair preview
-- Dedicated configuration interface
+K opens crosshair settings.
 
-## Requirements
+## Install
 
-- Minecraft 26.2
-- Fabric Loader
-- Fabric API
-- Java 25 or newer
+Use Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1 or newer and [Fabric API for 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric). Place the matching JAR and Fabric API in the profile's mods folder. Keep one version per mod. Rebind overlapping shortcuts under Controls.
 
-## Installation
+## Build
 
-1. Install Fabric Loader and Fabric API.
-2. Download the 26.2 build of Legacy Crosshair Engine.
-3. Place the JAR file inside your Minecraft mods folder.
-4. Launch Minecraft using Fabric.
+Run `python3 build.py` with JDK 25, Python 3.10+ and curl. The script checks dependency hashes and writes the client JAR to `build/`. The Linux launch check uses Xvfb and a separate test-only entrypoint.
 
-## Downloads
-
-[GitHub Releases](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases)
-
-[Modrinth](https://modrinth.com/mod/legacy-crosshair-engine)
-
-## Development
-
-Based on the Fabric example mod template. Developed with AI assistance.
-
-## License
-
-CC0-1.0.
+26.3 port by testmaster7. [Original source](https://github.com/testmaster7/Legacy-Crosshair-Engine/tree/968cbdbb7025e21f93b129dd05237107873fb67f)

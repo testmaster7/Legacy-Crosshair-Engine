@@ -23,7 +23,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.LoggerFactory;
 import java.awt.Color;
 import java.nio.file.Files;
@@ -85,7 +85,7 @@ public class ExampleModClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         load();
         KeyMapping key=KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "Open Legacy Crosshair Engine", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.MISC));
+                "Open Legacy Crosshair Engine", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while(key.consumeClick()) if(mc.player!=null && mc.gui.screen()==null) mc.gui.setScreen(new Editor());
         });
@@ -216,7 +216,7 @@ public class ExampleModClient implements ClientModInitializer {
         }
         @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
             // Read pointer each rendered frame while captured; no tick or debounce delay.
-            if(drag!=0){if(GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(),GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS) update(vx(mx),vy(my));else endDrag();}
+            if(drag!=0){if(Minecraft.getInstance().mouseHandler.isLeftPressed()) update(vx(mx),vy(my));else endDrag();}
             g.fillGradient(0,0,width,height,0xFF100B18,0xFF231234);
             g.pose().pushMatrix();g.pose().translate(ox(),oy());g.pose().scale(scale(),scale());
             panel(g,12,10,876,50);
@@ -254,7 +254,7 @@ public class ExampleModClient implements ClientModInitializer {
         void paintAt(double x,double y){if(!hit(x,y,GRID_X,GRID_Y,GRID*CELL,GRID*CELL)){lastX=lastY=-1;return;}int a=(int)(x-GRID_X)/CELL,b=(int)(y-GRID_Y)/CELL;if(lastX<0){lastX=a;lastY=b;}int dx=Math.abs(a-lastX),dy=Math.abs(b-lastY),steps=Math.max(dx,dy);for(int i=0;i<=steps;i++){float t=steps==0?0:i/(float)steps;int cx=Math.round(lastX+(a-lastX)*t),cy=Math.round(lastY+(b-lastY)*t);draft.pixels[cy*N+cx]=paint;}lastX=a;lastY=b;}
         void capture(int id,double x,double y){drag=id;update(x,y);}
         void commit(boolean close){store.active=draft.copy();store.accent=accent;boolean ok=save();status=ok?"Saved and applied":"Applied; disk save failed";if(close&&ok)onClose();}
-        @Override public boolean mouseClicked(MouseButtonEvent e,boolean dbl){if(e.button()!=0)return super.mouseClicked(e,dbl);double x=vx(e.x()),y=vy(e.y());
+        @Override public boolean mouseClicked(MouseButtonEvent e,boolean dbl){if(e.button()!=com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)return super.mouseClicked(e,dbl);double x=vx(e.x()),y=vy(e.y());
             if(popup){if(hit(x,y,GRID_X,GRID_Y,GRID*CELL,GRID*CELL)){int a=(int)(x-GRID_X)/CELL,b=(int)(y-GRID_Y)/CELL;paint=!draft.pixels[b*N+a];capture(5,x,y);}else if(hit(x,y,322,376,76,24))Arrays.fill(draft.pixels,false);else if(hit(x,y,405,376,76,24)){draft.pixels=beforeDraw;popup=false;}else if(hit(x,y,488,376,88,24)){draft.shape=4;popup=false;}return true;}
             for(int i=0;i<4;i++)if(hit(x,y,472+i*100,21,92,28)){tab=i;endDrag();syncColor();return true;}
             if(hit(x,y,327,78,137,24)){previewTarget=!previewTarget;return true;}
@@ -267,8 +267,8 @@ public class ExampleModClient implements ClientModInitializer {
             if(tab==1){for(int i=0;i<5;i++){int a=149+i*53;if(hit(x,y,663,a,57,26)){store.profiles[i]=draft.copy();status=save()?"Profile saved":"Profile save failed";return true;}if(hit(x,y,724,a,57,26)){if(store.profiles[i]!=null){draft=store.profiles[i].copy();syncColor();status="Profile loaded into draft";}else status="Profile is empty";return true;}if(hit(x,y,785,a,75,26)){store.profiles[i]=null;status=save()?"Profile deleted":"Profile deletion could not save";return true;}}}
             if(tab==3){int[] a={0xA855F7,0xE84CA5,0xFF5555,0x00C9EE,0x40D58D,0xFFC94C};for(int i=0;i<a.length;i++)if(hit(x,y,514+i*56,139,37,37)){accent=a[i];return true;}}
             return true;}
-        @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){if(e.button()==0&&drag!=0){update(vx(e.x()),vy(e.y()));return true;}return super.mouseDragged(e,dx,dy);}
-        @Override public boolean mouseReleased(MouseButtonEvent e){if(e.button()==0){endDrag();return true;}return super.mouseReleased(e);}
+        @Override public boolean mouseDragged(MouseButtonEvent e,double dx,double dy){if(e.button()==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT&&drag!=0){update(vx(e.x()),vy(e.y()));return true;}return super.mouseDragged(e,dx,dy);}
+        @Override public boolean mouseReleased(MouseButtonEvent e){if(e.button()==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT){endDrag();return true;}return super.mouseReleased(e);}
         @Override public boolean isPauseScreen(){return false;}
     }
 }
