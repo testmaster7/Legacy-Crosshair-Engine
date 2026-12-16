@@ -1,0 +1,247 @@
+{
+  "26.4": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.4/com/example/client/ExampleModClient.java",
+      "variants/26.4/com/example/client/Hud.java",
+      "variants/26.4/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.4.jar"
+  },
+  "26.3": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.3/com/example/client/ExampleModClient.java",
+      "variants/26.4/com/example/client/Hud.java",
+      "variants/26.4/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.3.jar"
+  },
+  "26.2": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.2/com/example/client/ExampleModClient.java",
+      "variants/26.2/com/example/client/Hud.java",
+      "variants/26.4/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.2.jar"
+  },
+  "26.1.2": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.1.2/com/example/client/ExampleModClient.java",
+      "variants/26.1.2/com/example/client/Hud.java",
+      "variants/26.1.2/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.1.2.jar"
+  },
+  "26.1.1": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.1.2/com/example/client/ExampleModClient.java",
+      "variants/26.1.2/com/example/client/Hud.java",
+      "variants/26.1.2/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.1.1.jar"
+  },
+  "26.1": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/26.1.2/com/example/client/ExampleModClient.java",
+      "variants/26.1.2/com/example/client/Hud.java",
+      "variants/26.1.2/com/example/client/Tracking.java",
+      "../src/client/java/com/example/client/mixin/ExampleClientMixin.java",
+      "../src/client/java/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+26.1.jar"
+  },
+  "1.21.11": {
+    "sources": [
+      "../src/main/java/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "../src/client/java/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "../src/client/java/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.11.jar"
+  },
+  "1.21.10": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.10/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.10.jar"
+  },
+  "1.21.9": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.10/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.9.jar"
+  },
+  "1.21.8": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.8/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.8.jar"
+  },
+  "1.21.7": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.8/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.7.jar"
+  },
+  "1.21.6": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.8/com/example/client/ExampleModClient.java",
+      "../src/client/java/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.6.jar"
+  },
+  "1.21.5": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.5/com/example/client/ExampleModClient.java",
+      "variants/1.21.5/com/example/client/Hud.java",
+      "variants/1.21.10/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.5.jar"
+  },
+  "1.21.4": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.5/com/example/client/ExampleModClient.java",
+      "variants/1.21.5/com/example/client/Hud.java",
+      "variants/1.21.4/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.4.jar"
+  },
+  "1.21.3": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.5/com/example/client/ExampleModClient.java",
+      "variants/1.21.5/com/example/client/Hud.java",
+      "variants/1.21.4/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.3.jar"
+  },
+  "1.21.2": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.5/com/example/client/ExampleModClient.java",
+      "variants/1.21.5/com/example/client/Hud.java",
+      "variants/1.21.4/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.2.jar"
+  },
+  "1.21.1": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.1/com/example/client/ExampleModClient.java",
+      "variants/1.21.1/com/example/client/Hud.java",
+      "variants/1.21.4/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.1.jar"
+  },
+  "1.21": {
+    "sources": [
+      "variants/1.21.10/com/example/ExampleMod.java",
+      "../src/client/java/com/example/client/Arc.java",
+      "../src/client/java/com/example/client/EffectClock.java",
+      "variants/1.21.1/com/example/client/ExampleModClient.java",
+      "variants/1.21.1/com/example/client/Hud.java",
+      "variants/1.21.4/com/example/client/Tracking.java",
+      "variants/1.21.11/com/example/client/mixin/ExampleClientMixin.java",
+      "variants/1.21.10/com/example/client/mixin/GuiMixin.java",
+      "variants/1.21.11/com/example/client/mixin/ShotMixin.java"
+    ],
+    "jar": "legacy-crosshair-engine-1.1.2+1.21.jar"
+  }
+}

@@ -3,7 +3,7 @@
     "id": "legacy-crosshair-engine",
     "version": "${version}",
     "name": "Legacy Crosshair Engine",
-    "description": "A customizable crosshair mod for Minecraft.",
+    "description": "Custom crosshairs, seven profiles, player highlighting, pearl cooldown and arrow timers. Press K for settings. Made by testmaster7. Discord https://discord.gg/1989xcpvp",
     "authors": [
         "testmaster7"
     ],
@@ -19,7 +19,6 @@
         ]
     },
     "mixins": [
-        "legacy-crosshair-engine.mixins.json",
         {
             "config": "legacy-crosshair-engine.client.mixins.json",
             "environment": "client"
@@ -27,8 +26,13 @@
     ],
     "depends": {
         "fabricloader": ">=0.20.1",
-        "minecraft": "~1.21.11",
+        "minecraft": "1.21.11",
         "java": ">=21",
         "fabric-api": "*"
+    },
+    "contact": {
+        "homepage": "https://github.com/testmaster7/Legacy-Crosshair-Engine",
+        "issues": "https://github.com/testmaster7/Legacy-Crosshair-Engine/issues",
+        "sources": "https://github.com/testmaster7/Legacy-Crosshair-Engine"
     }
 }
