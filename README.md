@@ -1,10 +1,14 @@
-# Legacy Crosshair Engine 1.1.2
+# Legacy Crosshair Engine 1.1.3
 
-[Latest release](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/latest) · [Download for Minecraft 1.21.11](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.11.jar)
+[Latest release](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/latest) · [Download for Minecraft 1.21.11](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.11.jar)
 
 **Made by testmaster7** · [Discord](https://discord.gg/1989xcpvp) · [Fabric API](https://modrinth.com/mod/fabric-api/versions?l=fabric)
 
 Press **K** in a world to open Legacy Crosshair Engine. Customize your crosshair, save up to seven named profiles and choose which combat information appears on your HUD.
+
+## Changes in 1.1.3
+
+Custom crosshairs now replace only the center sprite. Minecraft still renders the attack indicator and runs crosshair callbacks. Press **K** for settings. Use Exordium Fork with Exordium Crosshair off.
 
 ## Changes in 1.1.2
 
@@ -27,26 +31,26 @@ Install **one JAR** matching your Minecraft Java version. Remove any older Legac
 
 | Minecraft | Legacy Crosshair Engine | Dependency |
 |---|---|---|
-| 26.4 | [Download 26.4](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.4.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.4&l=fabric) |
-| 26.3 | [Download 26.3](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.3.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric) |
-| 26.2 | [Download 26.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.2&l=fabric) |
-| 26.1.2 | [Download 26.1.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.1.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1.2&l=fabric) |
-| 26.1.1 | [Download 26.1.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.1.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1.1&l=fabric) |
-| 26.1 | [Download 26.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B26.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1&l=fabric) |
-| 1.21.11 | [Download 1.21.11](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.11.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric) |
-| 1.21.10 | [Download 1.21.10](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.10.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.10&l=fabric) |
-| 1.21.9 | [Download 1.21.9](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.9.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.9&l=fabric) |
-| 1.21.8 | [Download 1.21.8](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.8.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.8&l=fabric) |
-| 1.21.7 | [Download 1.21.7](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.7.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.7&l=fabric) |
-| 1.21.6 | [Download 1.21.6](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.6.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.6&l=fabric) |
-| 1.21.5 | [Download 1.21.5](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.5.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.5&l=fabric) |
-| 1.21.4 | [Download 1.21.4](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.4.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.4&l=fabric) |
-| 1.21.3 | [Download 1.21.3](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.3.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.3&l=fabric) |
-| 1.21.2 | [Download 1.21.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.2&l=fabric) |
-| 1.21.1 | [Download 1.21.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1&l=fabric) |
-| 1.21 | [Download 1.21](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.2/legacy-crosshair-engine-1.1.2%2B1.21.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21&l=fabric) |
+| 26.4 | [Download 26.4](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.4.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.4&l=fabric) |
+| 26.3 | [Download 26.3](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.3.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric) |
+| 26.2 | [Download 26.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.2&l=fabric) |
+| 26.1.2 | [Download 26.1.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.1.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1.2&l=fabric) |
+| 26.1.1 | [Download 26.1.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.1.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1.1&l=fabric) |
+| 26.1 | [Download 26.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B26.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1&l=fabric) |
+| 1.21.11 | [Download 1.21.11](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.11.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric) |
+| 1.21.10 | [Download 1.21.10](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.10.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.10&l=fabric) |
+| 1.21.9 | [Download 1.21.9](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.9.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.9&l=fabric) |
+| 1.21.8 | [Download 1.21.8](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.8.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.8&l=fabric) |
+| 1.21.7 | [Download 1.21.7](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.7.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.7&l=fabric) |
+| 1.21.6 | [Download 1.21.6](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.6.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.6&l=fabric) |
+| 1.21.5 | [Download 1.21.5](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.5.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.5&l=fabric) |
+| 1.21.4 | [Download 1.21.4](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.4.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.4&l=fabric) |
+| 1.21.3 | [Download 1.21.3](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.3.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.3&l=fabric) |
+| 1.21.2 | [Download 1.21.2](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.2.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.2&l=fabric) |
+| 1.21.1 | [Download 1.21.1](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.1.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21.1&l=fabric) |
+| 1.21 | [Download 1.21](https://github.com/testmaster7/Legacy-Crosshair-Engine/releases/download/v1.1.3/legacy-crosshair-engine-1.1.3%2B1.21.jar) | [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=1.21&l=fabric) |
 
-Build checks covered compilation and class references for every listed version. Full in-game testing across these versions is pending.
+Build checks covered compilation and Fabric pre-launch mixin application for every listed version. Full in-game testing across these versions is pending.
 
 ## Building from source
 

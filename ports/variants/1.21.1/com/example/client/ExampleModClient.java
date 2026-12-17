@@ -103,22 +103,28 @@ public class ExampleModClient implements ClientModInitializer {
         });
         net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((g,ticks)->Hud.tracker(g,Minecraft.getInstance(),store.active));
     }
-    public static boolean crosshair(GuiGraphics g,net.minecraft.client.DeltaTracker ticks){
-            boolean cancel=false;
+    public static void extras(GuiGraphics g,net.minecraft.client.DeltaTracker ticks){
+
             Minecraft mc=Minecraft.getInstance(); Settings s=store.active;
 
-            boolean target=s.target && (mc.crosshairPickEntity instanceof Player || (mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Player));
-            if(!s.enabled || mc.player==null || mc.player.isSpectator() || !mc.options.getCameraType().isFirstPerson()
-                    || (s.shape==0 && s.mode==0 && s.size==100 && s.opacity==100 && !target)) {
-                cancel=false;
-            } else {
-                cancel=true;draw(g,g.guiWidth()/2f,g.guiHeight()/2f,s,1f,target,false);
-            }
             if(s.enabled && mc.player!=null && !mc.player.isSpectator() && mc.options.getCameraType().isFirstPerson() && !(mc.screen instanceof Editor)){
                 if(s.arrowIndicator) drawArrowIndicator(g,mc);
                 Hud.render(g,mc,s,ticks.getGameTimeDeltaPartialTick(false));
             }
-        return cancel;
+
+    }
+    // Keep the vanilla attack meter and other mods' crosshair callbacks alive.
+    public static boolean replaceCenter(GuiGraphics g) {
+        Minecraft mc=Minecraft.getInstance();
+        Settings s=store.active;
+        if(!s.enabled || mc.player==null || mc.player.isSpectator() || !mc.options.getCameraType().isFirstPerson()) return false;
+        boolean target=s.target && (mc.crosshairPickEntity instanceof Player || (mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Player));
+        if(!target && s.shape==0 && s.mode==0 && s.size==100 && s.opacity==100) return false;
+        draw(g,g.guiWidth()/2f,g.guiHeight()/2f,s,1f,target,false);
+        g.flush();
+        RenderSystem.enableBlend();
+        RenderSystem.blendFuncSeparate(775,769,1,0);
+        return true;
     }
     static void drawArrowIndicator(GuiGraphics g, Minecraft mc) {
         if(mc.player==null || mc.player.isSpectator() || mc.screen!=null

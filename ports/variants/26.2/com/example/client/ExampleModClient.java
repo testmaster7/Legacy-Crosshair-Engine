@@ -106,18 +106,22 @@ public class ExampleModClient implements ClientModInitializer {
         HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, original -> (g,ticks) -> {
             Minecraft mc=Minecraft.getInstance(); Settings s=store.active;
 
-            boolean target=s.target && (mc.crosshairPickEntity instanceof Player || (mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Player));
-            if(!s.enabled || mc.player==null || mc.player.isSpectator() || !mc.options.getCameraType().isFirstPerson()
-                    || (s.shape==0 && s.mode==0 && s.size==100 && s.opacity==100 && !target)) {
-                original.extractRenderState(g,ticks);
-            } else {
-                draw(g,g.guiWidth()/2f,g.guiHeight()/2f,s,1f,target,false);
-            }
+            original.extractRenderState(g,ticks);
             if(s.enabled && mc.player!=null && !mc.player.isSpectator() && mc.options.getCameraType().isFirstPerson() && !(mc.gui.screen() instanceof Editor)){
                 if(s.arrowIndicator) drawArrowIndicator(g,mc);
                 Hud.render(g,mc,s,ticks.getGameTimeDeltaPartialTick(false));
             }
         });
+    }
+    // Keep the vanilla attack meter and other mods' crosshair callbacks alive.
+    public static boolean replaceCenter(GuiGraphicsExtractor g) {
+        Minecraft mc=Minecraft.getInstance();
+        Settings s=store.active;
+        if(!s.enabled || mc.player==null || mc.player.isSpectator() || !mc.options.getCameraType().isFirstPerson()) return false;
+        boolean target=s.target && (mc.crosshairPickEntity instanceof Player || (mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Player));
+        if(!target && s.shape==0 && s.mode==0 && s.size==100 && s.opacity==100) return false;
+        draw(g,g.guiWidth()/2f,g.guiHeight()/2f,s,1f,target,false);
+        return true;
     }
     static void drawArrowIndicator(GuiGraphicsExtractor g, Minecraft mc) {
         if(mc.player==null || mc.player.isSpectator() || mc.gui.screen()!=null

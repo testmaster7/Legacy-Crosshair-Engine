@@ -69,14 +69,13 @@ with zipfile.ZipFile("intermediary.jar" if legacy else "compiled.jar") as compil
             jar.writestr(name,compiled.read(name))
     resources = root.parent/"src/main/resources"
     meta = json.loads((resources/"fabric.mod.json").read_text())
-    meta["version"] = "1.1.2+"+game
+    meta["version"] = "1.1.3+"+game
     meta["depends"]["minecraft"] = game
     meta["depends"]["java"] = ">=21" if legacy else ">=25"
     mix = json.loads((root.parent/"src/client/resources/legacy-crosshair-engine.client.mixins.json").read_text())
     if not legacy:
         mix["compatibilityLevel"] = "JAVA_25"
     if legacy and game!="1.21.11":
-        mix["client"].append("GuiMixin")
         jar.write(root/"pixel.png","assets/legacy-crosshair-engine/textures/gui/pixel.png")
     for image in (resources/"assets").rglob("*.png"):
         jar.write(image,image.relative_to(resources).as_posix())
