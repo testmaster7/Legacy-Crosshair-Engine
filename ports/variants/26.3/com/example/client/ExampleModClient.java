@@ -96,7 +96,7 @@ public class ExampleModClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         load();
         KeyMapping key=KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "Open Legacy Crosshair Engine", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, KeyMapping.Category.MISC));
+                "legacy_crosshair_engine.open", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             Hud.tick(mc,store.active);
             while(key.consumeClick()) if(mc.player!=null && mc.gui.screen()==null) mc.gui.setScreen(new Editor());
@@ -194,9 +194,9 @@ public class ExampleModClient implements ClientModInitializer {
         boolean popup,paint=true,previewTarget,placing,moving;
         int combat;
         float grabX,grabY,oldX,oldY;
-        static final String SAMPLE="Rival  Weakness  ~12s";
+        static final String SAMPLE=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.e633a54d", "Rival  Weakness  ~12s");
         boolean[] beforeDraw;
-        String status="Ready",input="";
+        String status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.4b2e983", "Ready"),input="";
         float h,s,v;
         int WHITE,MUTED,GOLD;
         record Action(int x,int y,int w,int h,Runnable run){}
@@ -288,83 +288,83 @@ public class ExampleModClient implements ClientModInitializer {
             text(g,"HEX",665,y+4,MUTED);
             button(g,"#"+(focus==1?input+"_":String.format("%06X",c)),665,y+18,180,25,focus==1);
             rounded(g,665,y+49,180,26,4,0xff000000|c);
-            text(g,"Click HEX to type or paste.",665,y+85,MUTED);
-            text(g,"Enter to set the color.",665,y+100,MUTED);
+            text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c3cd1d1a", "Click HEX to type or paste."),665,y+85,MUTED);
+            text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.8217cf15", "Enter to set the color."),665,y+100,MUTED);
             bind(665,y+18,180,25,()->{focus=1;input="";});
             bind(514,y,112,112,()->capture(3,pointer,pointerY));
             bind(635,y,14,112,()->capture(4,pointer,pointerY));
         }
         double pointerY;
         void controls(GuiGraphicsExtractor g){
-            title(g,new String[]{"Crosshair settings","Profiles","Combat","Theme"}[tab],506,85);
+            title(g,new String[]{net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.88612681", "Crosshair settings"),net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c81d100a", "Profiles"),net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.78a3eb14", "Combat"),net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.4d085a9", "Theme")}[tab],506,85);
             switch(tab){
                 case 0->{
-                    toggle(g,112,"Enable custom crosshair",draft.enabled,()->draft.enabled=!draft.enabled);
-                    action(g,"Color mode: "+MODES[draft.mode],506,144,366,true,()->draft.mode=(draft.mode+1)%3);
-                    slider(g,176,"Crosshair size",draft.size,10,150,5,n->draft.size=n);
-                    slider(g,208,"Opacity",draft.opacity,0,100,1,n->draft.opacity=n);
-                    text(g,"Choose a color to use custom mode.",514,251,MUTED);
+                    toggle(g,112,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1401d710", "Enable custom crosshair"),draft.enabled,()->draft.enabled=!draft.enabled);
+                    action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.823bb168", "Color mode: {}").replace("{}",Lang.tr(MODES[draft.mode])),506,144,366,true,()->draft.mode=(draft.mode+1)%3);
+                    slider(g,176,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.5834295f", "Crosshair size"),draft.size,10,150,5,n->draft.size=n);
+                    slider(g,208,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.17b08feb", "Opacity"),draft.opacity,0,100,1,n->draft.opacity=n);
+                    text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1c02a4d5", "Choose a color to use custom mode."),514,251,MUTED);
                 }
                 case 1->{
                     for(int i=0;i<7;i++){
                         int k=i,y=113+i*46;
-                        String name=theme.names[i]==null?"Profile "+(i+1):theme.names[i];
+                        String name=theme.names[i]==null?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.35180d59", "Profile {}").replace("{}",String.valueOf(i+1)):theme.names[i];
                         box(g,506,y,366,41,border(),0x25000000);
                         text(g,font.plainSubstrByWidth(focus==2&&selected==k?input+"_":name,144),512,y+6,WHITE);
                         var p=theme.profiles[i];
-                        text(g,p==null?"Empty":SHAPES[p.shape]+" / "+p.size+"%",512,y+23,MUTED);
-                        Runnable rename=()->{selected=k;focus=2;input=theme.names[k]==null?"":theme.names[k];status="Type a name, then press Enter";};
+                        text(g,p==null?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.3ff952d", "Empty"):Lang.tr(SHAPES[p.shape])+" / "+p.size+"%",512,y+23,MUTED);
+                        Runnable rename=()->{selected=k;focus=2;input=theme.names[k]==null?"":theme.names[k];status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.81632fc", "Type a name, then press Enter");};
                         bind(506,y,146,41,rename);
-                        action(g,"Rename",655,y+8,60,focus==2&&selected==k,rename);
-                        action(g,"Save",718,y+8,45,false,()->{theme.profiles[k]=draft.copy();saveProfiles("Profile saved");});
-                        action(g,"Load",766,y+8,45,false,()->{if(p!=null){draft=p.copy();status="Loaded "+name+" - Apply to use";}else status="Empty profile";});
-                        action(g,"Delete",814,y+8,54,false,()->{theme.profiles[k]=null;theme.names[k]=null;saveProfiles("Profile deleted");});
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.91b0235e", "Rename"),655,y+8,60,focus==2&&selected==k,rename);
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.27359d", "Save"),718,y+8,45,false,()->{theme.profiles[k]=draft.copy();saveProfiles(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.997d9930", "Profile saved"));});
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.243906", "Load"),766,y+8,45,false,()->{if(p!=null){draft=p.copy();status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.d926d5ca", "Loaded {} - Apply to use").replace("{}",name);}else status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.63563db6", "Empty profile");});
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.79cb71cb", "Delete"),814,y+8,54,false,()->{theme.profiles[k]=null;theme.names[k]=null;saveProfiles(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1d455482", "Profile deleted"));});
                     }
                     return;
                 }
                 case 2->{
-                    action(g,"Enemy",506,107,116,combat==0,()->{combat=0;select(0);});
-                    action(g,"Pearl",631,107,116,combat==1,()->{combat=1;select(0);});
-                    action(g,"Arrows",756,107,116,combat==2,()->{combat=2;select(0);});
+                    action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.3ffdf68", "Enemy"),506,107,116,combat==0,()->{combat=0;select(0);});
+                    action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.496bc26", "Pearl"),631,107,116,combat==1,()->{combat=1;select(0);});
+                    action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.7566f9aa", "Arrows"),756,107,116,combat==2,()->{combat=2;select(0);});
                     if(combat==2){
-                        toggle(g,136,"Arrow effect tracker",draft.tracker,()->draft.tracker=!draft.tracker);
-                        slider(g,165,"Text size",draft.trackerSize,50,200,5,n->draft.trackerSize=n);
-                        slider(g,194,"Text opacity",draft.trackerAlpha,0,100,1,n->draft.trackerAlpha=n);
-                        action(g,"Move tracker",506,227,178,true,()->{
+                        toggle(g,136,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.567760c0", "Arrow effect tracker"),draft.tracker,()->draft.tracker=!draft.tracker);
+                        slider(g,165,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.3621def4", "Text size"),draft.trackerSize,50,200,5,n->draft.trackerSize=n);
+                        slider(g,194,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.a691b038", "Text opacity"),draft.trackerAlpha,0,100,1,n->draft.trackerAlpha=n);
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.b4f8a209", "Move tracker"),506,227,178,true,()->{
                             oldX=draft.trackerX;oldY=draft.trackerY;placing=true;moving=false;endDrag();
                         });
-                        action(g,"Reset to middle left",692,227,180,false,()->{draft.trackerX=0;draft.trackerY=50;});
-                        toggle(g,256,"Arrow stack counter",draft.arrowIndicator,()->draft.arrowIndicator=!draft.arrowIndicator);
-                        text(g,"Tracker text color",514,289,WHITE);
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.b7467c9e", "Reset to middle left"),692,227,180,false,()->{draft.trackerX=0;draft.trackerY=50;});
+                        toggle(g,256,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.2e15d86d", "Arrow stack counter"),draft.arrowIndicator,()->draft.arrowIndicator=!draft.arrowIndicator);
+                        text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.45223cb8", "Tracker text color"),514,289,WHITE);
                     }else if(combat==1){
-                        toggle(g,145,"Pearl cooldown",draft.pearl,()->draft.pearl=!draft.pearl);
-                        slider(g,181,"Ring size",draft.ringSize,10,200,5,n->draft.ringSize=n);
-                        action(g,"Ring: "+(draft.pearlCustom?"Custom color":"Vanilla adaptive"),506,217,366,true,()->draft.pearlCustom=!draft.pearlCustom);
-                        text(g,"Choosing a color enables custom mode.",514,265,MUTED);
+                        toggle(g,145,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.5e247625", "Pearl cooldown"),draft.pearl,()->draft.pearl=!draft.pearl);
+                        slider(g,181,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.85f063d1", "Ring size"),draft.ringSize,10,200,5,n->draft.ringSize=n);
+                        action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.ba0a1b58", "Ring: {}").replace("{}",(draft.pearlCustom?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c8f00a14", "Custom color"):net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.8e24d99b", "Vanilla adaptive"))),506,217,366,true,()->draft.pearlCustom=!draft.pearlCustom);
+                        text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.70df5774", "Choosing a color enables custom mode."),514,265,MUTED);
                     }else{
-                        toggle(g,145,"Highlight enemy player",draft.target,()->draft.target=!draft.target);
-                        text(g,"Choose the highlight color below.",514,189,MUTED);
-                        text(g,"It stays the same with any held item.",514,206,MUTED);
-                        action(g,previewTarget?"Show normal":"Preview enemy",506,237,366,previewTarget,()->previewTarget=!previewTarget);
-                        text(g,"Enemy color",514,282,WHITE);
+                        toggle(g,145,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.2f855e85", "Highlight enemy player"),draft.target,()->draft.target=!draft.target);
+                        text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.423b97e", "Choose the highlight color below."),514,189,MUTED);
+                        text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.2bdd424e", "It stays the same with any held item."),514,206,MUTED);
+                        action(g,previewTarget?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.76220b4a", "Show normal"):net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.ed6e0110", "Preview enemy"),506,237,366,previewTarget,()->previewTarget=!previewTarget);
+                        text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1026f4ab", "Enemy color"),514,282,WHITE);
                     }
                 }
                 case 3->{
-                    swatch(g,506,111,178,"Text",0,theme.letters);
-                    swatch(g,692,111,180,"Headings",1,theme.headings);
-                    swatch(g,506,142,178,"Background",2,theme.background);
-                    swatch(g,692,142,180,"Outlines",3,theme.outline);
-                    swatch(g,506,173,366,"Sliders and switches",4,theme.accent);
-                    slider(g,205,"Panel opacity",theme.alpha,0,100,1,n->theme.alpha=n);
-                    slider(g,237,"Outline opacity",theme.border,0,100,1,n->theme.border=n);
+                    swatch(g,506,111,178,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.27b94d", "Text"),0,theme.letters);
+                    swatch(g,692,111,180,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c162a6d1", "Headings"),1,theme.headings);
+                    swatch(g,506,142,178,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.276a314e", "Background"),2,theme.background);
+                    swatch(g,692,142,180,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.7cb6491", "Outlines"),3,theme.outline);
+                    swatch(g,506,173,366,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1d8bc0d9", "Sliders and switches"),4,theme.accent);
+                    slider(g,205,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.bfc89cf", "Panel opacity"),theme.alpha,0,100,1,n->theme.alpha=n);
+                    slider(g,237,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.805cf20d", "Outline opacity"),theme.border,0,100,1,n->theme.border=n);
                 }
             }
             picker(g,304);
         }
         void preview(GuiGraphicsExtractor g){
             panel(g,12,70,466,385);
-            title(g,"Preview",25,83);
-            action(g,previewTarget?"Target preview":"Normal preview",325,77,137,previewTarget,()->previewTarget=!previewTarget);
+            title(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.50417ba8", "Preview"),25,83);
+            action(g,previewTarget?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.4ab59c59", "Target preview"):net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.14c031af", "Normal preview"),325,77,137,previewTarget,()->previewTarget=!previewTarget);
             box(g,24,112,442,273,border(),0x22000000);
             if(tab==0||tab==1){
                 for(int x=35;x<461;x+=16)g.fill(x,118,x+1,379,0x16ffffff);
@@ -374,21 +374,21 @@ public class ExampleModClient implements ClientModInitializer {
                 draw(g,245,248,draft,3f,previewTarget&&draft.target,true);
                 if(tab==2&&combat==1){
                     Hud.ring(g,draft,245,248,1-(System.nanoTime()/1000000L%1800)/1500f,3);
-                    g.centeredText(font,"Cooldown sample",245,365,WHITE);
+                    g.centeredText(font,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.27a66fdf", "Cooldown sample"),245,365,WHITE);
                 }
                 if(tab==2&&combat==2){
                     float k=draft.trackerSize/100f;
-                    String example="Rival  Weakness  ~12s";
+                    String example=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.e633a54d", "Rival  Weakness  ~12s");
                     g.pose().pushMatrix();g.pose().translate(33+Math.max(0,424-font.width(example)*k)*draft.trackerX/100f,122+(250-10*k)*draft.trackerY/100f);
                     g.pose().scale(k,k);
                     if(draft.trackerAlpha>0)text(g,example,0,0,draft.trackerAlpha*255/100<<24|draft.trackerColor);
                     g.pose().popMatrix();
-                    g.centeredText(font,"Sample only - durations are estimates.",245,356,MUTED);
+                    g.centeredText(font,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.4ea882a1", "Sample only - durations are estimates."),245,356,MUTED);
                 }
             }
-            text(g,"Quick presets",25,396,WHITE);
+            text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.67a12e21", "Quick presets"),25,396,WHITE);
             int[] order={0,1,2,3,5,4};
-            for(int i=0;i<6;i++){int id=order[i];action(g,SHAPES[id],25+i*74,414,68,draft.shape==id,()->{if(id==4)openDraw();else draft.shape=id;});}
+            for(int i=0;i<6;i++){int id=order[i];action(g,Lang.tr(SHAPES[id]),25+i*74,414,68,draft.shape==id,()->{if(id==4)openDraw();else draft.shape=id;});}
         }
         float spanX(){return Math.max(0,width-10-font.width(SAMPLE)*draft.trackerSize/100f);}
         float spanY(){return Math.max(0,height-10-11*draft.trackerSize/100f);}
@@ -402,7 +402,7 @@ public class ExampleModClient implements ClientModInitializer {
             g.pose().pushMatrix();g.pose().translate(x,y);g.pose().scale(z,z);
             text(g,SAMPLE,0,0,0xff000000|draft.trackerColor);
             g.pose().popMatrix();
-            g.centeredText(font,"Drag and release to place   /   Esc to cancel",width/2,y<25?height-16:8,0xffffffff);
+            g.centeredText(font,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.e3507e33", "Drag and release to place   /   Esc to cancel"),width/2,y<25?height-16:8,0xffffffff);
         }
         @Override public void extractBackground(GuiGraphicsExtractor g,int x,int y,float delta){}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
@@ -412,24 +412,24 @@ public class ExampleModClient implements ClientModInitializer {
             g.pose().pushMatrix();g.pose().translate(ox(),oy());g.pose().scale(scale(),scale());
             panel(g,12,10,876,50);title(g,"Legacy Crosshair Engine",27,29);
             for(int i=0;i<TABS.length;i++){
-                int k=i;action(g,TABS[i],362+i*128,23,120,tab==i,()->{tab=k;endDrag();select(0);});
+                int k=i;action(g,Lang.tr(TABS[i]),362+i*128,23,120,tab==i,()->{tab=k;endDrag();select(0);});
             }
             preview(g);panel(g,490,70,398,385);controls(g);
             text(g,status,20,478,WHITE);
-            action(g,tab==3?"Reset theme":"Reset",548,467,100,false,()->{
+            action(g,tab==3?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.de50d798", "Reset theme"):net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.4b32d2f", "Reset"),548,467,100,false,()->{
                 if(tab==3){Store d=new Store();theme.alpha=d.alpha;theme.border=d.border;theme.letters=d.letters;
                     theme.outline=d.outline;theme.background=d.background;theme.headings=d.headings;theme.accent=d.accent;}
                 else draft=new Settings();
-                syncColor();status="Draft reset";
+                syncColor();status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1c7dd5f0", "Draft reset");
             });
-            action(g,"Save",659,467,100,false,()->commit(false));
-            action(g,"Apply",770,467,118,true,()->commit(true));
+            action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.27359d", "Save"),659,467,100,false,()->commit(false));
+            action(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.3c8934e", "Apply"),770,467,118,true,()->commit(true));
             if(popup)drawPopup(g);
             g.pose().popMatrix();
         }
-        void drawPopup(GuiGraphicsExtractor g){g.nextStratum();g.fill(0,0,W,H,0xA0000000);panel(g,310,78,280,333);title(g,"Draw Crosshair",325,91);
+        void drawPopup(GuiGraphicsExtractor g){g.nextStratum();g.fill(0,0,W,H,0xA0000000);panel(g,310,78,280,333);title(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.a9d4b046", "Draw Crosshair"),325,91);
             for(int r=0;r<GRID;r++)for(int c=0;c<GRID;c++){int x=GRID_X+c*CELL,y=GRID_Y+r*CELL;g.fill(x,y,x+CELL,y+CELL,(r+c)%2==0?0xFF48414F:0xFF2A2534);if(r==8&&c==8&&!draft.pixels[r*N+c])g.fill(x+4,y+4,x+10,y+10,0xffff3030);if(draft.pixels[r*N+c])g.fill(x,y,x+CELL,y+CELL,0xFF000000|draft.color);}
-            text(g,"Red center guide is not part of the drawing.",322,361,MUTED);button(g,"Clear",322,376,76,24,false);button(g,"Cancel",405,376,76,24,false);button(g,"Done",488,376,88,24,true);}
+            text(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.585d001e", "Red center guide is not part of the drawing."),322,361,MUTED);button(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.3e2c62d", "Clear"),322,376,76,24,false);button(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.77df1a9a", "Cancel"),405,376,76,24,false);button(g,net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.2097a2", "Done"),488,376,88,24,true);}
         void openDraw(){beforeDraw=draft.pixels.clone();popup=true;}
         void endDrag(){drag=0;lastX=lastY=-1;}
         void update(double x,double y){
@@ -444,22 +444,22 @@ public class ExampleModClient implements ClientModInitializer {
         void capture(int id,double x,double y){drag=id;update(x,y);}
         void saveProfiles(String message){
             store.profiles=theme.profiles.clone();store.names=theme.names.clone();
-            status=save()?message:"Could not save profiles";
+            status=save()?message:net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.eab236e1", "Could not save profiles");
         }
         void commit(boolean close){
             draft.validate();theme.active=draft.copy();
             store=GSON.fromJson(GSON.toJson(theme),Store.class);
             if(!store.active.tracker)Tracking.clearTimers();
-            boolean ok=save();status=ok?"Saved and applied":"Could not write config";
+            boolean ok=save();status=ok?net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.622e46fb", "Saved and applied"):net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c07df46f", "Could not write config");
             if(close&&ok)onClose();
         }
         void finishInput(){
             if(focus==1){
-                if(input.length()==6){assign(Integer.parseInt(input,16));syncColor();status="Color set";}
-                else if(!input.isEmpty())status="Use six hex digits";
+                if(input.length()==6){assign(Integer.parseInt(input,16));syncColor();status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.ed6d2e05", "Color set");}
+                else if(!input.isEmpty())status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.f8ba9762", "Use six hex digits");
             }
             if(focus==2&&!input.isBlank()){
-                theme.names[selected]=input.strip();saveProfiles("Profile renamed");
+                theme.names[selected]=input.strip();saveProfiles(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.1f6d54f", "Profile renamed"));
             }
             focus=0;
         }
@@ -483,7 +483,7 @@ public class ExampleModClient implements ClientModInitializer {
             }
             if(popup&&k==InputConstants.KEY_ESCAPE){draft.pixels=beforeDraw;popup=false;endDrag();return true;}
             if(focus==0)return super.keyPressed(e);
-            if(k==InputConstants.KEY_ESCAPE){focus=0;status="Cancelled";}
+            if(k==InputConstants.KEY_ESCAPE){focus=0;status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.93da4931", "Cancelled");}
             else if(k==InputConstants.KEY_RETURN||k==InputConstants.KEY_NUMPADENTER)finishInput();
             else if(k==InputConstants.KEY_BACKSPACE&&!input.isEmpty())input=input.substring(0,input.offsetByCodePoints(input.length(),-1));
             else if(e.isPaste()){input="";append(Minecraft.getInstance().keyboardHandler.getClipboard());}
@@ -512,7 +512,7 @@ public class ExampleModClient implements ClientModInitializer {
         @Override public boolean mouseReleased(MouseButtonEvent e){if(e.button()==InputConstants.MOUSE_BUTTON_LEFT){
             if(placing&&moving){
                 position(e.x(),e.y());placing=moving=false;draft.trackerPlaced=true;
-                status="Tracker placed. Click Apply to save.";
+                status=net.minecraft.locale.Language.getInstance().getOrDefault("legacy_crosshair_engine.ui.c1aa3fed", "Tracker placed. Click Apply to save.");
             }
             endDrag();return true;}return super.mouseReleased(e);}
         @Override public boolean isPauseScreen(){return false;}
